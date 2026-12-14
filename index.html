@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Plan : une colonne type appli (480px max), résumé en haut, bouton d'ajout collé en bas. */
+/* Plan : téléphone = une colonne type appli ; tablette = 2 colonnes ; ordinateur = tableau de bord 3 colonnes qui remplit l'écran. */
 :root{
 --bg:#eef3ee; --surface:#ffffff; --ink:#15211a; --muted:#5d6b62; --line:#dde5de;
 --accent:#0d7a49; --accent-ink:#ffffff; --hero:#0d7a49; --hero-over:#b3261e;
@@ -42,10 +42,16 @@ button{cursor:pointer}
 .tabs{display:flex;background:var(--chip);border-radius:12px;padding:3px}
 .tabs button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.add-top{display:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 20px;margin-left:auto;align-items:center}
+.add-top:disabled{opacity:.55;cursor:default}
 .note{font-size:13px;color:var(--muted);background:var(--chip);border-radius:10px;padding:8px 12px}
 .syncbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .syncbar b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .syncbar button{border:0;background:var(--chip);border-radius:8px;font-size:13px;font-weight:600;padding:6px 10px;white-space:nowrap}
+#view{display:flex;flex-direction:column}
+.dash{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.col{display:contents}
+.card.desk-only{display:none}
 .hero{background:var(--hero);color:#fff;border-radius:22px;padding:22px 20px;text-align:center}
 .hero.over{background:var(--hero-over)}
 .hero .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
@@ -127,6 +133,58 @@ td.z{color:var(--muted)}
 .caprow label{font-weight:600;font-size:14px}
 .caprow input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;text-align:right;width:100%}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+/* ---- Tablette et plus : 2 colonnes, plus de barre du bas, fenêtres centrées ---- */
+@media (min-width:720px){
+.app{max-width:none;margin:0;padding:20px 24px 24px;gap:14px}
+.top{justify-content:flex-start;gap:16px}
+.month h1{font-size:26px}
+.add{display:none}
+.add-top{display:inline-flex}
+.overlay{align-items:center}
+.sheet{border-radius:22px;max-width:540px;max-height:90vh;padding:22px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a c" "b c";grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0}
+.col.a{grid-area:a}
+.col.b{grid-area:b}
+.col.c{grid-area:c}
+.card.desk-only{display:block}
+.col.b>.card:first-child{flex:0 1 auto}
+.col.b>.card.desk-only{flex:1 1 0;min-height:150px}
+.hero .big{font-size:clamp(44px,6vw,64px)}
+.stat{padding:14px 10px}
+.stat .v{font-size:18px}
+.card{padding:18px}
+.card h2{font-size:16px;margin-bottom:12px}
+.row{padding:12px 8px}
+.cat{padding:10px 8px}
+}
+/* ---- Si l'écran est assez haut : tout tient à l'écran, chaque carte défile seule, aucune zone vide ---- */
+@media (min-width:720px) and (min-height:800px){
+.app{height:100vh;height:100dvh}
+#view{flex:1;min-height:0}
+.dash{height:100%}
+.card,.card.desk-only{display:flex;flex-direction:column;min-height:0;flex:1}
+.scroll{overflow:auto;min-height:0;flex:1}
+.yearcard .tablewrap{flex:1;min-height:0;overflow:auto}
+.yearcard table{height:100%}
+}
+/* ---- Ordinateur : 3 colonnes ---- */
+@media (min-width:1100px){
+.dash{grid-template-columns:minmax(300px,.85fr) minmax(320px,1fr) minmax(360px,1.15fr);grid-template-areas:"a b c";grid-template-rows:minmax(0,1fr)}
+.hero{padding:30px 22px}
+.stat .k{font-size:clamp(13px,.95vw,17px)}
+.stat .v{font-size:clamp(18px,1.6vw,32px)}
+.stat.wide .v{font-size:clamp(24px,2.2vw,40px)}
+.hero .sub{font-size:clamp(14px,1vw,18px)}
+.stat{display:flex;flex-direction:column;justify-content:center}
+.hero .big{font-size:clamp(44px,4.2vw,84px)}
+.stat .k{font-size:13px}
+th,td{padding:10px 12px;font-size:14px}
+}
+@media (min-width:1100px) and (min-height:800px){
+.col.a .hero{flex:1.1;display:flex;flex-direction:column;justify-content:center}
+.col.a .stats{flex:1;min-height:0;grid-auto-rows:1fr}
+}
 </style>
 </head>
 <body>
@@ -141,6 +199,7 @@ td.z{color:var(--muted)}
 <button role="tab" id="tab-month" aria-selected="true">Mois</button>
 <button role="tab" id="tab-year" aria-selected="false">Année</button>
 </div>
+<button class="add-top" id="add-top" disabled>Chargement…</button>
 </div>
 <div id="syncbar" class="syncbar" hidden></div>
 <div id="note" class="note" hidden></div>
@@ -389,7 +448,7 @@ ensureRecurring();
 $("title").textContent = S.tab === "year" ? S.ym.slice(0, 4) : monthName(S.ym);
 $("tab-month").setAttribute("aria-selected", S.tab === "month");
 $("tab-year").setAttribute("aria-selected", S.tab === "year");
-const add = $("add"); add.disabled = S.mode === "loading"; add.textContent = S.mode === "loading" ? "Chargement…" : "+ Ajouter";
+for (const id of ["add", "add-top"]) { const b = $(id); b.disabled = S.mode === "loading"; b.textContent = S.mode === "loading" ? "Chargement…" : "+ Ajouter"; }
 const notes = [];
 if (S.demo) notes.push("Exemples pour montrer le principe. Ils disparaissent dès votre première saisie.");
 if (S.mode === "local" && !sess) notes.push("Vos saisies sont gardées sur cet appareil uniquement.");
@@ -416,6 +475,17 @@ if (S.demo) return out;
 const lim = new Date(); lim.setDate(lim.getDate() + 3); const max = iso(lim);
 for (const ym in S.months) for (const it of S.months[ym] || []) if (it.k === "p" && !it.p && it.d <= max) out.push(it);
 return out.sort((a, b) => a.d < b.d ? -1 : 1);
+}
+function rowHtml(it) {
+const inc = it.k === "r", c = colorOf(it.c, inc ? INCOME : CATS), dt = new Date(it.d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"short"});
+let badge = "", pay = "";
+if (it.k === "p") {
+if (it.p) badge = `<span class="badge ok">payé</span>`;
+else { badge = it.d < today() ? `<span class="badge late">en retard</span>` : `<span class="badge">à venir</span>`; pay = `<span class="acts"><button type="button" class="pay" data-pay="${esc(it.id)}">Marquer payé</button>${payLink(it)}<a class="pay" href="${icsHref(it)}" download="rappel-budget.ics">Rappel agenda</a></span>`; }
+}
+return `<div class="row" role="button" tabindex="0" data-id="${esc(it.id)}" style="--c:${c}"><span class="dot"></span>
+<span><span class="t">${esc(it.t || it.c)}</span>${badge}<br><span class="s">${dt} · ${esc(it.c)}${it.m ? " · compte pour " + monthName(it.m, {month:"long"}) : ""}${it.rec ? " · chaque mois" : ""}</span>${pay}</span>
+<span class="a${inc ? " in" : ""}">${inc ? "+" : "−"} ${eur.format(it.a)}</span></div>`;
 }
 function monthView() {
 const items = itemsOf(S.ym), r = compute(items), cur = S.ym === ymOf(today());
@@ -444,23 +514,15 @@ return `<button class="cat" style="--c:${colorOf(c.name, CATS)}" data-cat="${esc
 <span class="meta${t > cap ? " over" : ""}">${meta}</span></button>`;
 }).join("") : `<div class="empty">Aucune dépense ce mois-ci.</div>`;
 const list = items.filter(it => it.k !== "x" && it.k !== "cap").filter(it => !S.filter || (it.k !== "r" && it.c === S.filter)).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
-const rows = list.length ? list.map(it => {
-const inc = it.k === "r", c = colorOf(it.c, inc ? INCOME : CATS), dt = new Date(it.d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"short"});
-let badge = "", pay = "";
-if (it.k === "p") {
-if (it.p) badge = `<span class="badge ok">payé</span>`;
-else { badge = it.d < today() ? `<span class="badge late">en retard</span>` : `<span class="badge">à venir</span>`; pay = `<span class="acts"><button type="button" class="pay" data-pay="${esc(it.id)}">Marquer payé</button>${payLink(it)}<a class="pay" href="${icsHref(it)}" download="rappel-budget.ics">Rappel agenda</a></span>`; }
-}
-return `<div class="row" role="button" tabindex="0" data-id="${esc(it.id)}" style="--c:${c}"><span class="dot"></span>
-<span><span class="t">${esc(it.t || it.c)}</span>${badge}<br><span class="s">${dt} · ${esc(it.c)}${it.m ? " · compte pour " + monthName(it.m, {month:"long"}) : ""}${it.rec ? " · chaque mois" : ""}</span>${pay}</span>
-<span class="a${inc ? " in" : ""}">${inc ? "+" : "−"} ${eur.format(it.a)}</span></div>`;
-}).join("") : `<div class="empty">Rien pour l'instant. Touchez « + Ajouter ».</div>`;
+const rows = list.length ? list.map(rowHtml).join("") : `<div class="empty">Rien pour l'instant. Touchez « + Ajouter ».</div>`;
+const upc = (S.demo ? items : Object.keys(S.months).filter(m => /^\d{4}-\d{2}$/.test(m)).flatMap(m => S.months[m] || [])).filter(it => it.k === "p" && !it.p).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+const upcHtml = `<section class="card desk-only"><h2>Paiements à venir <small>${upc.length ? upc.length + " · " + eur.format(upc.reduce((s, x) => s + x.a, 0)) : ""}</small></h2><div class="rows scroll">${upc.length ? upc.map(rowHtml).join("") : `<div class="empty">Aucun paiement prévu. Ajoutez un « À venir » pour ne rien oublier.</div>`}</div></section>`;
 const soon = dueSoon(), alertHtml = soon.length ? `<section class="alert"><b>${soon.some(x => x.d < today()) ? "À payer, échéance dépassée" : "À payer bientôt"}</b>${soon.slice(0, 4).map(x => `<div>${esc(x.t || x.c)} · ${eur.format(x.a)} · ${new Date(x.d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long"})} ${payLink(x)}</div>`).join("")}</section>` : "";
-return `<div style="display:flex;flex-direction:column;gap:14px">
-${alertHtml}<section class="hero${left < 0 ? " over" : ""}"><div class="lbl">${left < 0 ? "Budget dépassé" : "Reste à dépenser"}</div><div class="big">${eur.format(left)}</div><div class="sub">${sub}</div></section>
-<section class="stats">${perDay}<div class="stat"><div class="k">Revenus</div><div class="v">${eur.format(r.rev)}</div></div><div class="stat"><div class="k">${carry < 0 ? "Manque reporté" : "Économies reportées"}</div><div class="v" style="color:var(${carry < 0 ? "--bad" : "--good"})">${carry > 0 ? "+ " : ""}${eur.format(carry)}</div></div><div class="stat"><div class="k">Dépensé</div><div class="v">${eur.format(r.spent)}</div></div><div class="stat"><div class="k">À venir</div><div class="v">${eur.format(r.due)}</div></div></section>
-<section class="card"><h2>Total par catégorie <span class="head-r"><small>${eur.format(total)}</small><button class="clear" id="open-caps">Plafonds</button></span></h2>${catHtml}</section>
-<section class="card"><h2>${S.filter ? esc(S.filter) : "Tout le mois"}${S.filter ? `<button class="clear" id="clear">Tout afficher ×</button>` : ""}</h2><div class="rows">${rows}</div></section></div>`;
+return `<div class="dash">
+<div class="col a">${alertHtml}<section class="hero${left < 0 ? " over" : ""}"><div class="lbl">${left < 0 ? "Budget dépassé" : "Reste à dépenser"}</div><div class="big">${eur.format(left)}</div><div class="sub">${sub}</div></section>
+<section class="stats">${perDay}<div class="stat"><div class="k">Revenus</div><div class="v">${eur.format(r.rev)}</div></div><div class="stat"><div class="k">${carry < 0 ? "Manque reporté" : "Économies reportées"}</div><div class="v" style="color:var(${carry < 0 ? "--bad" : "--good"})">${carry > 0 ? "+ " : ""}${eur.format(carry)}</div></div><div class="stat"><div class="k">Dépensé</div><div class="v">${eur.format(r.spent)}</div></div><div class="stat"><div class="k">À venir</div><div class="v">${eur.format(r.due)}</div></div></section></div>
+<div class="col b"><section class="card"><h2>Total par catégorie <span class="head-r"><small>${eur.format(total)}</small><button class="clear" id="open-caps">Plafonds</button></span></h2><div class="scroll">${catHtml}</div></section>${upcHtml}</div>
+<div class="col c"><section class="card"><h2>${S.filter ? esc(S.filter) : "Tout le mois"}${S.filter ? `<button class="clear" id="clear">Tout afficher ×</button>` : ""}</h2><div class="rows scroll">${rows}</div></section></div></div>`;
 }
 function yearView() {
 const y = S.ym.slice(0, 4), ms = Array.from({length:12}, (_, i) => y + "-" + pad(i + 1)), rs = ms.map(m => compute(itemsOf(m)));
@@ -468,7 +530,7 @@ const cell = v => `<td${v ? "" : ' class="z"'}>${v ? eur.format(v) : "–"}</td>
 const used = CATS.map(c => c[0]).concat([...new Set(rs.flatMap(r => Object.keys(r.cats)))].filter(k => !CATS.some(c => c[0] === k)));
 const line = (label, vals, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td>${vals.map(cell).join("")}${cell(vals.reduce((a, b) => a + b, 0))}</tr>`;
 const body = used.map(name => line(`<span class="dot" style="--c:${colorOf(name, CATS)};display:inline-block;margin-right:6px"></span>${esc(name)}`, rs.map(r => { const c = r.cats[name]; return c ? c.spent + c.due : 0; }))).join("");
-return `<section class="card"><h2>Chaque catégorie, mois par mois</h2><div class="tablewrap"><table>
+return `<section class="card yearcard"><h2>Chaque catégorie, mois par mois</h2><div class="tablewrap"><table>
 <thead><tr><th>Catégorie</th>${ms.map(m => `<th>${monthName(m, {month:"short"})}</th>`).join("")}<th>Année</th></tr></thead>
 <tbody>${body}${line("Total dépenses", rs.map(r => r.spent + r.due), "sum")}${line("Revenus", rs.map(r => r.rev), "sum")}${line("Reste du mois", rs.map(r => r.left), "sum")}<tr class="sum"><td>Reste cumulé</td>${ms.map(m => cell(S.demo ? compute(itemsOf(m)).left : carryInto(shift(m, 1), S.months))).join("")}<td></td></tr></tbody></table></div></section>`;
 }
@@ -521,6 +583,7 @@ $("next").onclick = () => { S.ym = shift(S.ym, S.tab === "year" ? 12 : 1); S.fil
 $("tab-month").onclick = () => { S.tab = "month"; render(); };
 $("tab-year").onclick = () => { S.tab = "year"; render(); };
 $("add").onclick = () => openForm(null);
+$("add-top").onclick = () => openForm(null);
 $("f-close").onclick = closeForm;
 $("overlay").onclick = e => { if (e.target === $("overlay")) closeForm(); };
 $("form").onsubmit = submit;
